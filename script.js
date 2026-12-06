@@ -225,7 +225,7 @@ const DATABASE_PRODUK = [
     },
     {
         id: 23,
-        nama: "Gelang Juventun woven bracelet",
+        nama: "Gelang Juventus woven bracelet",
         harga: 130000,
         kategori: "aksesoris",
         stok: 7,
@@ -234,7 +234,7 @@ const DATABASE_PRODUK = [
     },
     {
         id: 24,
-        nama: "Juventu tricolore wristband / Handuk tangan Juventus - original",
+        nama: "Juventus tricolore wristband / Handuk tangan Juventus - original",
         harga: 170000,
         kategori: "aksesoris",
         stok: 5,
