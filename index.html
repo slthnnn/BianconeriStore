@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BianconeriStore - Merch Juventus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Link FontAwesome buat ikon cart, trash, dll -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR UTAMA -->
+    <header class="navbar">
+        <div class="logo">
+            <h2>Bianconeri<span>Store</span></h2>
+        </div>
+        <div class="cart-icon-container" onclick="toggleCart()" role="button" aria-label="Buka keranjang belanja">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span id="cart-count">0</span>
+        </div>
+    </header>
+
+    <!-- BANNER HERO -->
+    <section class="hero">
+        <h1>Fino Alla Fine</h1>
+        <p>Merchandise resmi penggemar Juventus dengan pembayaran QRIS instan.</p>
+    </section>
+
+    <!-- FITUR CARI & FILTER KATEGORI -->
+    <div class="filter-search-container">
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="search-input" placeholder="Cari merch juventus...">
+        </div>
+        <div class="kategori-box">
+            <button class="btn-kategori active" data-kategori="semua">Semua</button>
+            <button class="btn-kategori" data-kategori="kaos">Kaos</button>
+            <button class="btn-kategori" data-kategori="jaket">Jaket &amp; Sweater</button>
+            <button class="btn-kategori" data-kategori="jersey">Jersey</button>
+            <button class="btn-kategori" data-kategori="aksesoris">Aksesoris</button>
+        </div>
+    </div>
+
+    <!-- MAIN CONTAINER PRODUK -->
+    <main class="container">
+        <div id="produk-container" class="grid-produk">
+            <!-- Produk bakal di-render otomatis lewat script.js di sini -->
+        </div>
+    </main>
+
+    <!-- SIDEBAR KERANJANG BELANJA (CART SIDEBAR) -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-sidebar-header">
+            <h3>Keranjang Belanja</h3>
+            <i class="fa-solid fa-xmark close-cart" onclick="toggleCart()"></i>
+        </div>
+
+        <!-- Wadah Item Belanjaan -->
+        <div id="cart-items-container" class="cart-items-content">
+            <!-- Item diisi otomatis via JS -->
+        </div>
+
+        <!-- Footer Sidebar Total & Tombol Checkout -->
+        <div class="cart-sidebar-footer">
+            <div class="total-box">
+                <span>Total:</span>
+                <span id="cart-total">Rp 0</span>
+            </div>
+            <button class="btn-checkout" onclick="openCheckoutModal()">Checkout Sekarang</button>
+        </div>
+    </div>
+
+    <!-- MODAL FORM DATA PEMBELI (CHECKOUT MODAL) -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeCheckoutModal()">&times;</span>
+            <h3>Data Pengiriman &amp; Pembayaran</h3>
+            <form id="form-order">
+                <div class="form-group">
+                    <label for="buyer-name">Nama Lengkap</label>
+                    <input type="text" id="buyer-name" required placeholder="Masukkan nama lengkap Anda...">
+                </div>
+                <div class="form-group">
+                    <label for="buyer-email">Alamat Email</label>
+                    <input type="email" id="buyer-email" required placeholder="Contoh: nama@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="buyer-phone">Nomor WhatsApp/HP</label>
+                    <input type="tel" id="buyer-phone" required placeholder="Contoh: 08123456789">
+                </div>
+                <div class="form-group">
+                    <label for="buyer-address">Alamat Lengkap</label>
+                    <textarea id="buyer-address" rows="3" required placeholder="Tulis alamat lengkap pengiriman beserta kota dan kode pos..."></textarea>
+                </div>
+                <div class="form-group promo-section">
+                    <label for="promo-code-input">Kode Promo (Opsional)</label>
+                    <div class="promo-input-row">
+                        <input type="text" id="promo-code-input" placeholder="Masukkan kode promo (mis. JUVE10)" autocomplete="off">
+                        <button type="button" id="btn-apply-promo" class="btn-apply-promo" onclick="terapkanKodePromo()">Terapkan</button>
+                        <button type="button" id="btn-remove-promo" class="btn-remove-promo" onclick="hapusKodePromo()" hidden>Hapus</button>
+                    </div>
+                    <p id="promo-feedback" class="promo-feedback" hidden></p>
+                </div>
+                <div class="checkout-summary-box">
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="checkout-subtotal-preview">Rp 0</span>
+                    </div>
+                    <div id="checkout-discount-row" class="summary-row discount-row" hidden>
+                        <span id="checkout-discount-label">Potongan Diskon</span>
+                        <span id="checkout-discount-preview">- Rp 0</span>
+                    </div>
+                    <div class="summary-row summary-total-row">
+                        <span>Total Akhir</span>
+                        <strong id="checkout-total-preview">Rp 0</strong>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit-order">
+                    <i class="fa-solid fa-qrcode"></i> Bayar dengan QRIS
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL PEMBAYARAN QRIS -->
+    <div id="qris-modal" class="modal">
+        <div class="modal-content qris-modal-content">
+            <span class="close-btn" onclick="closeQrisModal()">&times;</span>
+            <div class="qris-header">
+                <span class="qris-brand-tag"><i class="fa-solid fa-qrcode"></i> QRIS CORE PAYMENT</span>
+                <h3>Selesaikan Pembayaran</h3>
+            </div>
+
+            <div id="qris-status-badge" class="qris-status-badge status-pending">
+                <i class="fa-solid fa-clock"></i>
+                <span id="qris-status-text">Menunggu Pembayaran</span>
+            </div>
+
+            <div class="qris-meta-card">
+                <div class="qris-meta-row">
+                    <span>Order ID</span>
+                    <strong id="qris-order-id" class="qris-order-code">-</strong>
+                </div>
+                <div id="qris-discount-row" class="qris-meta-row qris-discount-row" hidden>
+                    <span>Diskon (<span id="qris-promo-code">-</span>)</span>
+                    <strong id="qris-discount-amount">- Rp 0</strong>
+                </div>
+                <div class="qris-meta-row">
+                    <span>Total Tagihan</span>
+                    <strong id="qris-total-amount" class="qris-amount-text">Rp 0</strong>
+                </div>
+            </div>
+
+            <div id="qris-code-wrapper" class="qris-code-wrapper">
+                <img id="qris-image" src="" alt="Kode QRIS Pembayaran BianconeriStore">
+                <p class="qris-helper-text">
+                    Scan kode QR di atas menggunakan GoPay, OVO, DANA, ShopeePay, atau aplikasi Mobile Banking yang mendukung QRIS.
+                </p>
+            </div>
+
+            <div id="qris-feedback-message" class="qris-feedback-message" hidden></div>
+
+            <div class="qris-actions">
+                <button type="button" id="btn-check-status" class="btn-check-status" onclick="cekStatusPembayaran()">
+                    <i class="fa-solid fa-rotate"></i> Cek Status Pembayaran
+                </button>
+                <button type="button" id="btn-close-qris" class="btn-secondary-qris" onclick="closeQrisModal()">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL INFORMASI MERCHANT (KYC) -->
+    <div id="info-modal" class="modal">
+        <div class="modal-content info-modal-content">
+            <span class="close-btn" onclick="closeInfoModal()">&times;</span>
+            <h3 id="info-modal-title">Informasi Toko</h3>
+            <div id="info-modal-body" class="info-modal-body"></div>
+        </div>
+    </div>
+
+    <!-- FOOTER KELENGKAPAN MERCHANT (KYC) -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4 class="footer-brand">Bianconeri<span>Store</span></h4>
+                <p class="footer-desc">
+                    Toko merchandise komunitas penggemar Juventus terpercaya di Indonesia. Menjual jersey, pakaian kasual, dan aksesoris berkualitas dengan transaksi aman melalui QRIS.
+                </p>
+                <p class="footer-address">
+                    <i class="fa-solid fa-location-dot"></i> Jl. Kemang Raya No. 18, Jakarta Selatan 12730
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h5>Kebijakan &amp; Informasi</h5>
+                <ul class="footer-links">
+                    <li>
+                        <button type="button" class="footer-link-btn" onclick="openInfoModal('syarat')">
+                            <i class="fa-solid fa-file-contract"></i> Syarat &amp; Ketentuan
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="footer-link-btn" onclick="openInfoModal('pengembalian')">
+                            <i class="fa-solid fa-rotate-left"></i> Kebijakan Pengembalian Barang
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="footer-link-btn" onclick="openInfoModal('privasi')">
+                            <i class="fa-solid fa-shield-halved"></i> Keamanan Transaksi QRIS
+                        </button>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h5>Layanan Pelanggan</h5>
+                <ul class="footer-contact-list">
+                    <li>
+                        <i class="fa-solid fa-envelope"></i>
+                        <a href="mailto:support@bianconeristore.id">support@bianconeristore.id</a>
+                    </li>
+                    <li>
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer">+62 812-3456-7890 (WhatsApp)</a>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-clock"></i>
+                        <span>Senin – Sabtu, 09.00 – 18.00 WIB</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 BianconeriStore. Seluruh hak cipta dilindungi. Pembayaran diproses secara aman melalui Midtrans QRIS.</p>
+        </div>
+    </footer>
+
+    <!-- HUBUNGKAN KE FILE SCRIPT UTAMA -->
+    <script src="script.js"></script>
+</body>
+</html>
